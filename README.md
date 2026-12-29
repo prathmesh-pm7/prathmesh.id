@@ -1,10 +1,10 @@
-# Profile Card
+# Prathmesh.id
 
 [Open my card](https://profile-card-hazel-omega.vercel.app/) · [Visit my portfolio](https://about-me-two-henna.vercel.app/)
 
 A digital visiting card for sharing my work in person. Scan the QR code to see my projects, or download the vCard to save my contact details.
 
-[![Preview of Prathmesh Masurkar’s profile card](https://raw.githubusercontent.com/prathmesh-pm7/About-me/main/about-me/images/profile-card-preview.jpg)](https://profile-card-hazel-omega.vercel.app/)
+[![Preview of Prathmesh Masurkar’s profile card](https://raw.githubusercontent.com/prathmesh-pm7/prathmesh.dev/main/about-me/images/profile-card-preview.jpg)](https://profile-card-hazel-omega.vercel.app/)
 
 ## How it works
 
