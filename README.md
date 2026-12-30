@@ -18,3 +18,7 @@ A digital visiting card for sharing my work in person. Scan the QR code to see m
 Open `index.html` in a browser. Check the layout on a phone and use Tab to move through the links on desktop.
 
 If you adapt the card, update the visible details and photo in `index.html` **and** the fields in `prathmesh-masurkar.vcf`. Changing the portfolio link also requires a new `portfolio-qr.png`. Scan it from a second device and preview the downloaded contact before publishing.
+
+## Security and ownership
+
+This visiting card intentionally exposes its contact card and portfolio links for sharing. It has no JavaScript, database or in-app editing. The live deployment uses an enforced content security policy, clickjacking and MIME-sniffing protection, restricted browser permissions and HTTPS transport. Site changes are made through the owner’s authenticated GitHub/Vercel workflow; public visitors do not need a Google account or an admin role.
