@@ -41,3 +41,24 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     .then(() => { offlineStatus.textContent = 'Card available offline'; })
     .catch(() => {});
 }
+
+// Only copy the already published contact value when the visitor explicitly asks.
+document.querySelectorAll('[data-copy-detail]').forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    const email=button.dataset.copyDetail==='email';
+    const link=button.closest('.contact-row').querySelector('a');
+    const value=link.getAttribute('href').replace(/^(mailto:|tel:)/,'');
+    const fallback=document.querySelector('#detail-fallback');
+    const status=document.querySelector('#detail-status');
+    try {
+      if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(value);fallback.hidden=true;
+      status.textContent=email?'Email copied.':'Phone number copied.';
+    } catch {
+      fallback.hidden=false;
+      const field=document.querySelector('#detail-value');field.value=value;field.focus();field.select();
+      status.textContent='Select and copy the detail.';
+    }
+  });
+});

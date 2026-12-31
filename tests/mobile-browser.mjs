@@ -52,7 +52,12 @@ try{
   await copy.click();
   await page.getByText('Card link copied.',{exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>window.copied),'https://prathmesh-id.vercel.app/');
+  const emailCopy=page.getByRole('button',{name:'Copy email address'});
+  await target(emailCopy,'Copy email');
+  await emailCopy.click();assert.equal(await page.evaluate(()=>window.copied),'prathmeshmasurkar07@gmail.com');
+  await page.getByRole('button',{name:'Copy phone number'}).click();assert.equal(await page.evaluate(()=>window.copied),'+919136473229');
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:undefined}));
+  await emailCopy.click();assert.equal(await page.getByLabel('Copy contact detail').inputValue(),'prathmeshmasurkar07@gmail.com');
   await copy.click();
   assert.equal(await page.getByLabel('Card link').inputValue(),'https://prathmesh-id.vercel.app/');
   const qr=page.getByRole('link',{name:'Enlarge portfolio QR code'});
