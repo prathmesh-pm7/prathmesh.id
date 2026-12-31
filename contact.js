@@ -33,3 +33,11 @@ if (typeof navigator.share === 'function') {
     }
   });
 }
+
+// Cache only the public card, not visitor records. The vCard can then be saved offline.
+const offlineStatus = document.querySelector('#offline-status');
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => { offlineStatus.textContent = 'Card available offline'; })
+    .catch(() => {});
+}
