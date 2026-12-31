@@ -49,3 +49,10 @@ a,button{touch-action:manipulation}
 
 .card-actions:has(#share-card:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
 .card-actions .outline{padding-inline:6px}
+
+/* Draw link arrows, rather than relying on optional arrow glyphs. */
+.link-arrow{display:inline-block;width:12px;height:12px;vertical-align:-.1em;flex-shrink:0}
+
+.card-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px}
+#offline-status:empty{display:none}
+.social-actions .link-arrow{width:12px;height:12px}
