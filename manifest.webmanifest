@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Prathmesh.id",
+  "short_name": "Prathmesh.id",
+  "description": "Digital visiting card and downloadable contact details.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#293747",
+  "theme_color": "#293747",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

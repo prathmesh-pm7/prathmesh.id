@@ -10,3 +10,6 @@
 .card-footer{text-align:center;padding:10px;background:var(--navy);color:#e1e6ea;font-size:10px;font-weight:500}.page-note{margin-top:13px;color:var(--muted);font-size:11px;text-align:center}
 @media(max-width:370px){.page{padding:13px 9px}.card-header{padding-inline:18px}.identity{padding-inline:16px}.card-actions,.contact-details,.social-actions,.qr-panel{margin-inline:15px}.qr-panel{gap:10px;padding:8px;grid-template-columns:122px minmax(0,1fr)}.qr-image{width:122px;height:122px}.qr-image img{width:120px;height:120px}.action{font-size:12px}.header-label{font-size:10px}.qr-panel h2{font-size:14px}.qr-panel p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Public legal links and install status */
+.legal-links{display:inline-block;white-space:normal}.legal-links a{font-size:inherit;text-decoration:underline;text-underline-offset:.16em}#offline-status:empty{display:none}#offline-status{font-size:11px}
