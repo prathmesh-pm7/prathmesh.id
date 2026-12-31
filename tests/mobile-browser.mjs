@@ -42,6 +42,22 @@ try{
   const target=async(locator,label)=>{const box=await locator.boundingBox();assert(box, label+' invisible');assert(box.height>=44&&box.width>=44,label+' touch target '+JSON.stringify(box));return box;};
   assert(await noOverflow(),viewport.width+' overflow at initial load');
   const save=page.getByRole('link',{name:'Save contact'});
+  assert.equal(await page.getByRole('heading',{level:1,name:'Prathmesh Masurkar'}).count(),1);
+  // Visual split must preserve contact-first sequential keyboard navigation.
+  await save.focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Portfolio');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'copy-card');
+  await page.keyboard.press('Tab');
+  assert.match(await page.evaluate(()=>document.activeElement.getAttribute('href')),/^mailto:/);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Copy email address');
+  const focus=await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle);
+  assert.notEqual(focus,'none');
+  const bounds=await page.locator('.profile-card').boundingBox();
+  assert(bounds.width<=viewport.width);
+
   await target(save,'Save contact');
   const [download]=await Promise.all([page.waitForEvent('download'),save.click()]);
   assert.match(download.suggestedFilename(),/\.vcf$/i);
