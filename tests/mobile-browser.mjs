@@ -77,16 +77,17 @@ try{
   assert(await page.locator('.qr-image img').evaluate(img=>img.complete&&img.naturalWidth>0));
   await context.setOffline(false);
   if(viewport.width===390){
+    const days=process.env.REGRESSION_4Y==='1'?1461:2922;
      let networking=0, offline=0, share=0, qrIntent=0, resume=0;
      // Synthetic occasional networking, not visitor analytics or delivered messages.
-     for(let day=0;day<2922;day++){
+     for(let day=0;day<days;day++){
        if(day%11===0){networking++;assert.equal(await save.getAttribute('href'),'prathmesh-masurkar.vcf');}
        if(day%37===0){offline++;assert.equal(await qr.getAttribute('href'),'portfolio-qr.png');}
        if(day%17===0){share++;assert.equal(await copy.count(),1);}
        if(day%23===0){qrIntent++;assert.equal(await qr.count(),1);}
        if(day%61===0){resume++;assert.equal(await page.locator('.card-actions').count(),1);}
      }
-     console.log(JSON.stringify({days:2922,networkingIntents:networking,offlineScenarioChecks:offline,shareIntents:share,qrIntents:qrIntent,returnVisitIntents:resume}));
+     console.log(JSON.stringify({days,networkingIntents:networking,offlineScenarioChecks:offline,shareIntents:share,qrIntents:qrIntent,returnVisitIntents:resume}));
   }
   assert(await noOverflow(),viewport.width+' overflow after actions');
   assert.deepEqual(errors,[]);
