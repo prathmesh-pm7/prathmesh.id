@@ -22,3 +22,12 @@ If you adapt the card, update the visible details and photo in `index.html` **an
 ## Security and ownership
 
 This visiting card intentionally exposes its contact card and portfolio links for sharing. It has no JavaScript, database or in-app editing. The live deployment uses an enforced content security policy, clickjacking and MIME-sniffing protection, restricted browser permissions and HTTPS transport. Site changes are made through the owner’s authenticated GitHub/Vercel workflow; public visitors do not need a Google account or an admin role.
+
+## Privacy, terms and app readiness
+
+- [Privacy policy](https://prathmesh-id.vercel.app/privacy.html)
+- [Terms & conditions](https://prathmesh-id.vercel.app/terms.html)
+
+You can add the public site to your home screen using a supported browser. It is an online portfolio/contact page, not a native app; it has no offline service worker.
+
+This is a web release, not an Android store release. Before any store submission, validate the packaged Android build on devices, app-specific Data safety declarations, current target SDK/signing and developer account requirements, store content/ratings and the current privacy/terms language. Confirm minimum functionality under [Google Play’s policies](https://support.google.com/googleplay/android-developer/answer/18977446). Review privacy disclosures against actual hosting settings; no Play Store approval is implied.
