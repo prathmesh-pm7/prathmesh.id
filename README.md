@@ -11,7 +11,7 @@ A digital visiting card for sharing my work in person. Scan the QR code to see m
 - The [HTML](index.html) links directly to my portfolio, GitHub, LinkedIn, email and phone.
 - [Save contact](prathmesh-masurkar.vcf) points to a standard vCard file that a contacts app can import.
 - The [QR code](portfolio-qr.png) is a local image. Scanning it opens the portfolio.
-- [CSS](styles.css) handles the responsive layout. The card runs without JavaScript or a build step.
+- [CSS](styles.css) handles the responsive layout. Save contact and the QR/portfolio links work without JavaScript or a build step. [contact.js](contact.js) adds explicit native sharing or clipboard copying of the public card URL, with a manual selection fallback.
 
 ## Preview and customize
 
@@ -21,7 +21,7 @@ If you adapt the card, update the visible details and photo in `index.html` **an
 
 ## Security and ownership
 
-This visiting card intentionally exposes its contact card and portfolio links for sharing. It has no JavaScript, database or in-app editing. The live deployment uses an enforced content security policy, clickjacking and MIME-sniffing protection, restricted browser permissions and HTTPS transport. Site changes are made through the owner’s authenticated GitHub/Vercel workflow; public visitors do not need a Google account or an admin role.
+This visiting card intentionally exposes its contact card and portfolio links for sharing. It has a small local script for sharing the card URL, no database, tracking, personal-data collection or in-app editing. The live deployment uses an enforced content security policy, clickjacking and MIME-sniffing protection, restricted browser permissions and HTTPS transport. Site changes are made through the owner’s authenticated GitHub/Vercel workflow; public visitors do not need a Google account or an admin role.
 
 ## Privacy, terms and app readiness
 

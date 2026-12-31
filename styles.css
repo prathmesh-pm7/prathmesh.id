@@ -13,3 +13,39 @@
 
 /* Public legal links and install status */
 .legal-links{display:inline-block;white-space:normal}.legal-links a{font-size:inherit;text-decoration:underline;text-underline-offset:.16em}#offline-status:empty{display:none}#offline-status{font-size:11px}
+
+/* Contact actions are designed for a thumb, with no extra personal information. */
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a,button{touch-action:manipulation}
+.card-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.card-actions .primary{grid-column:1/-1;font-size:15px;min-height:50px}
+.card-actions .outline{min-height:46px;white-space:normal}
+.contact-details a,.social-actions a{min-height:48px}
+.share-status{margin:0 24px 10px;color:var(--muted);font-size:12px}
+.share-status:empty{display:none}
+.share-fallback{margin:0 24px 10px}
+.share-fallback label{display:block;font-size:12px;color:var(--muted)}
+.share-fallback input{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);background:var(--paper);font:14px var(--sans);color:var(--ink)}
+.qr-panel div a{display:inline-flex;align-items:center;min-height:44px}
+.card-footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:460px){
+ .page{min-height:100svh;justify-content:flex-start;padding-block:12px max(12px,env(safe-area-inset-bottom))}
+ .card-header{height:78px;padding-block:14px}
+ .identity{padding-bottom:12px}
+ .profile-photo{width:88px;height:88px;margin-top:-39px;margin-bottom:8px}
+ .bio{margin-top:8px}
+ .card-actions,.contact-details,.social-actions,.qr-panel,.share-fallback,.share-status{margin-inline:15px}
+ .card-actions{gap:8px}
+ .contact-details strong{font-size:13px}
+ .social-actions{margin-block:10px}
+ .qr-panel{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;text-align:center}
+ .qr-image{width:172px;height:172px;justify-self:center}
+ .qr-image img{width:170px;height:170px}
+ .qr-panel p{font-size:13px}
+ .card-footer{padding:1px 8px}
+}
+
+.card-actions:has(#share-card:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-actions .outline{padding-inline:6px}
