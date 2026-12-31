@@ -28,6 +28,8 @@ This visiting card intentionally exposes its contact card and portfolio links fo
 - [Privacy policy](https://prathmesh-id.vercel.app/privacy.html)
 - [Terms & conditions](https://prathmesh-id.vercel.app/terms.html)
 
-You can add the public site to your home screen using a supported browser. It is an online portfolio/contact page, not a native app; it has no offline service worker.
+You can add the public site to your home screen using a supported browser. It is a web contact card, not a native app; supported browsers can cache it for offline access.
 
 This is a web release, not an Android store release. Before any store submission, validate the packaged Android build on devices, app-specific Data safety declarations, current target SDK/signing and developer account requirements, store content/ratings and the current privacy/terms language. Confirm minimum functionality under [Google Play’s policies](https://support.google.com/googleplay/android-developer/answer/18977446). Review privacy disclosures against actual hosting settings; no Play Store approval is implied.
+
+The card caches named public assets and the vCard after the first online visit. Opening the card and saving a contact work offline; external sites and communications require connectivity. No visitor records are cached.
