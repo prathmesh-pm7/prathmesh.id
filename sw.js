@@ -1,6 +1,6 @@
 // Cache only named public shell files. Never cache records, unknown paths, or other origins.
 const PREFIX = "prathmesh-id-public-";
-const CACHE = PREFIX + "20270101-split-profile-07";
+const CACHE = PREFIX + "20270101-forest-ivory-08";
 const PATHS = ["./", "index.html", "privacy.html", "terms.html", "legal.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "contact.js", "styles.css", "favicon.svg", "WIN_20260611_22_40_39_Pro.jpg", "portfolio-qr.png", "prathmesh-masurkar.vcf"];
 const URLS = PATHS.map(path => new URL(path, self.registration.scope).href);
 const ALLOWED = new Set(URLS);
